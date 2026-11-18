@@ -16,8 +16,8 @@ export function weeklySummary(athleteIds: string[], marks: Mark[], today: Date, 
   });
   return athleteIds.map((id) => {
     const mine = marks.filter((m) => m.athlete_id === id);
-    const counts = starts.map((s, i) => mine.filter((m) => attended(m.status) && m.session_date >= s && (i === weeks - 1 || m.session_date < starts[i + 1])).length);
-    const recentAbsences = mine.filter((m) => m.status === "absent" && m.session_date >= starts[Math.max(0, weeks - 2)]).length;
+    const counts = starts.map((s, i) => mine.filter((m) => attended(m.status) && m.session_date >= s && (i === weeks - 1 || m.session_date < starts[i + 1]!)).length);
+    const recentAbsences = mine.filter((m) => m.status === "absent" && m.session_date >= starts[Math.max(0, weeks - 2)]!).length;
     let reason: string | null = null;
     if (recentAbsences >= 2) reason = `${recentAbsences} absences in 2 weeks`;
     else if (counts[weeks - 1] === 0 && counts[weeks - 2] === 0) reason = "No training for 2 weeks";
