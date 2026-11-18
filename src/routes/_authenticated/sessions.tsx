@@ -89,7 +89,7 @@ function Attendance({ session, editable, onClose }: { session: Row; editable: bo
     const q = ex ? db.from("attendance").update({ status }).eq("id", ex.id)
       : db.from("attendance").insert({ session_id: session.id, athlete_id: athleteId, status });
     const { error } = await q;
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     qc.invalidateQueries({ queryKey: ["attendance", session.id] });
   };
   const count = (s: string) => marks.filter((m) => m.status === s).length;

@@ -25,7 +25,7 @@ function Page() {
   const approve = async (p: Row, role: Role) => {
     await supabase.from("user_roles").delete().eq("user_id", p.id);
     const { error } = await supabase.from("user_roles").insert({ user_id: p.id, role });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     await supabase.from("profiles").update({ status: "active" }).eq("id", p.id);
     // link to a matching club record so the person sees their own data
     const table = role === "coach" ? "coaches" : role === "athlete" ? "athletes" : role === "parent" ? "parents" : null;
