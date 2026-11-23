@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Performance reads use authenticated server functions and row-level access; assessments remain visible only to administrators and each athlete's assigned coach, account or guardian.
+- Performance writes validate structured input on the server and preserve athlete/authorship in a database trigger so development history cannot be reassigned.
+- Shared page metadata supplies unique titles and social descriptions for internal content pages without duplicating metadata rules.

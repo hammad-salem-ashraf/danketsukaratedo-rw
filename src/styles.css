@@ -133,3 +133,12 @@
 }
 @utility bg-ink { background-image: var(--gradient-ink); }
 @utility shadow-card { box-shadow: var(--shadow-card); }
+
+@media print {
+  body:has(.performance-page) aside,
+  body:has(.performance-page) main > .performance-page ~ *,
+  body:has(.performance-page) main > .performance-page button,
+  body:has(.performance-page) .md\:hidden { display: none; }
+  body:has(.performance-page) main { max-width: none; padding: 0; }
+  .performance-page article { box-shadow: none; }
+}

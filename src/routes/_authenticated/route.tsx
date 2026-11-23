@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LayoutDashboard, Users, UserCog, Baby, BookOpen, CalendarDays, Wallet, ShieldCheck, LogOut } from "lucide-react";
+import { LayoutDashboard, Users, UserCog, Baby, BookOpen, CalendarDays, Wallet, ShieldCheck, LogOut, TrendingUp } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe, type Role } from "@/lib/me";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,7 @@ const NAV: { to: string; label: string; icon: typeof Users; roles: Role[] }[] = 
   { to: "/parents", label: "Parents", icon: Baby, roles: ["admin"] },
   { to: "/programs", label: "Programs", icon: BookOpen, roles: ["admin", "coach", "athlete", "parent"] },
   { to: "/sessions", label: "Training & Attendance", icon: CalendarDays, roles: ["admin", "coach", "athlete", "parent"] },
+  { to: "/performance", label: "Athlete Performance", icon: TrendingUp, roles: ["admin", "coach", "athlete", "parent"] },
   { to: "/payments", label: "Payments & Fees", icon: Wallet, roles: ["admin", "athlete", "parent"] },
   { to: "/users", label: "User Accounts", icon: ShieldCheck, roles: ["admin"] },
 ];
@@ -56,7 +57,8 @@ function Layout() {
     );
   }
 
-  const items = NAV.filter((n) => n.roles.includes(me.role!));
+  const role = me.role;
+  const items = NAV.filter((n) => n.roles.includes(role));
   return (
     <div className="flex min-h-screen">
       <aside className="bg-ink sticky top-0 hidden h-screen w-64 shrink-0 flex-col text-sidebar-foreground md:flex">
@@ -81,7 +83,7 @@ function Layout() {
           </button>
         </div>
       </aside>
-      <div className="flex-1">
+      <div className="min-w-0 flex-1">
         <div className="flex gap-2 overflow-x-auto border-b bg-card p-2 md:hidden">
           {items.map((n) => (
             <Link key={n.to} to={n.to} className="whitespace-nowrap rounded px-3 py-1 text-sm" activeProps={{ className: "bg-primary text-primary-foreground" }}>{n.label}</Link>

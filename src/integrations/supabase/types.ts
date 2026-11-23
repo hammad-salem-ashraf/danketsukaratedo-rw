@@ -288,6 +288,72 @@ export type Database = {
           },
         ]
       }
+      performance_assessments: {
+        Row: {
+          assessed_on: string
+          athlete_id: string
+          coach_evaluation: string
+          coach_id: string | null
+          created_at: string
+          created_by: string
+          id: string
+          improvement_areas: string
+          milestone: string | null
+          physical_development: string
+          strengths: string
+          technical_assessment: string
+          training_performance: string
+          updated_at: string
+        }
+        Insert: {
+          assessed_on?: string
+          athlete_id: string
+          coach_evaluation: string
+          coach_id?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          improvement_areas: string
+          milestone?: string | null
+          physical_development: string
+          strengths: string
+          technical_assessment: string
+          training_performance: string
+          updated_at?: string
+        }
+        Update: {
+          assessed_on?: string
+          athlete_id?: string
+          coach_evaluation?: string
+          coach_id?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          improvement_areas?: string
+          milestone?: string | null
+          physical_development?: string
+          strengths?: string
+          technical_assessment?: string
+          training_performance?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "performance_assessments_athlete_id_fkey"
+            columns: ["athlete_id"]
+            isOneToOne: false
+            referencedRelation: "athletes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "performance_assessments_coach_id_fkey"
+            columns: ["coach_id"]
+            isOneToOne: false
+            referencedRelation: "coaches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
